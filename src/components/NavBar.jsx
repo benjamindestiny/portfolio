@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-
 import { navLinks } from "../constants";
 
 const NavBar = () => {
@@ -26,7 +25,11 @@ const NavBar = () => {
     <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
       <div className="inner">
         <a href="#hero" className="logo">
-          Adrian JSM
+          <img
+            src="/images/mine2.png"
+            alt="logo"
+            className="w-55 h-20"
+          />
         </a>
 
         <nav className="desktop">
@@ -50,6 +53,6 @@ const NavBar = () => {
       </div>
     </header>
   );
-}
+};
 
 export default NavBar;
