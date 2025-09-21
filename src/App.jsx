@@ -12,9 +12,9 @@ const App = () => (
     <Navbar />
     <Hero />
     <About />
-    <ShowcaseSection />
-    <FeatureCards />
     <TechStack />
+    <FeatureCards />
+    <ShowcaseSection />
     <Contact />
     <Footer />
   </>

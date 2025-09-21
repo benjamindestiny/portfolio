@@ -1,6 +1,5 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
@@ -51,14 +50,15 @@ const Hero = () => {
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Bright, a MERN-STACK developer <br /> based in Nigeria with a passion for
-              code.
+              Hi, I’m Bright, a MERN-STACK developer <br /> based in Nigeria
+              with a passion for code.
             </p>
 
             <Button
-              text="See My Work"
+              text="Download CV"
               className="md:w-80 md:h-16 w-60 h-12"
-              id="counter"
+              href="/images/RESUME.pdf"
+              download
             />
           </div>
         </header>

@@ -11,6 +11,7 @@ const Contact = () => {
     email: "",
     message: "",
   });
+  const [success, setSuccess] = useState(null); // ✅ track success or error
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -18,43 +19,63 @@ const Contact = () => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true); // Show loading state
+    e.preventDefault(); // prevent default form submission first
+    setLoading(true);
+    setSuccess(null);
+
+    // Trim inputs to avoid spaces-only submissions
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setSuccess("❌ Please fill out all fields.");
+      setLoading(false);
+      return;
+    }
 
     try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      );
+      const response = await fetch("https://formspree.io/f/xjkenlkzb", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
 
-      // Reset form and stop loading
-      setForm({ name: "", email: "", message: "" });
+      if (response.ok) {
+        setForm({ name: "", email: "", message: "" });
+        setSuccess("✅ Your message has been sent successfully!");
+      } else {
+        setSuccess("❌ Something went wrong. Please try again later.");
+      }
     } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
+      console.error("Formspree Error:", error);
+      setSuccess("❌ Something went wrong. Please try again later.");
     } finally {
-      setLoading(false); // Always stop loading, even on error
+      setLoading(false);
     }
   };
 
   return (
     <section id="contact" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
+        {/* Title */}
         <TitleHeader
           title="Get in Touch – Let’s Connect"
           sub="💬 Have questions or ideas? Let’s talk! 🚀"
         />
-        <div className="grid-12-cols mt-16">
+
+        <div className="grid-12-cols mt-16 gap-10">
+          {/* Form Side */}
           <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
+            <div className="flex-center card-border rounded-xl p-10 bg-[#1a1a1a] shadow-xl">
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
                 className="w-full flex flex-col gap-7"
               >
+                {/* Name */}
                 <div>
-                  <label htmlFor="name">Your name</label>
+                  <label htmlFor="name" className="block text-gray-300 mb-2">
+                    Your Name
+                  </label>
                   <input
                     type="text"
                     id="name"
@@ -63,11 +84,15 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="What’s your name?"
                     required
+                    className="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 focus:outline-none focus:border-white"
                   />
                 </div>
 
+                {/* Email */}
                 <div>
-                  <label htmlFor="email">Your Email</label>
+                  <label htmlFor="email" className="block text-gray-300 mb-2">
+                    Your Email
+                  </label>
                   <input
                     type="email"
                     id="email"
@@ -76,11 +101,15 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="What’s your email address?"
                     required
+                    className="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 focus:outline-none focus:border-white"
                   />
                 </div>
 
+                {/* Message */}
                 <div>
-                  <label htmlFor="message">Your Message</label>
+                  <label htmlFor="message" className="block text-gray-300 mb-2">
+                    Your Message
+                  </label>
                   <textarea
                     id="message"
                     name="message"
@@ -89,10 +118,12 @@ const Contact = () => {
                     placeholder="How can I help you?"
                     rows="5"
                     required
+                    className="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 focus:outline-none focus:border-white"
                   />
                 </div>
 
-                <button type="submit">
+                {/* Submit Button */}
+                <button type="submit" disabled={loading} className="w-full">
                   <div className="cta-button group">
                     <div className="bg-circle" />
                     <p className="text">
@@ -103,11 +134,24 @@ const Contact = () => {
                     </div>
                   </div>
                 </button>
+
+                {/* ✅ Success/Error Feedback */}
+                {success && (
+                  <p
+                    className={`text-center mt-3 ${
+                      success.includes("✅") ? "text-green-400" : "text-red-400"
+                    }`}
+                  >
+                    {success}
+                  </p>
+                )}
               </form>
             </div>
           </div>
+
+          {/* 3D Experience Side */}
           <div className="xl:col-span-7 min-h-96">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
+            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden shadow-lg">
               <ContactExperience />
             </div>
           </div>

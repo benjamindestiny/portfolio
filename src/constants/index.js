@@ -9,7 +9,7 @@ const navLinks = [
   },
   {
     name: "Portfolio",
-    link: "#skills",
+    link: "#portfolio",
   },
 ];
 
@@ -31,7 +31,6 @@ const counterItems = [
   // { value: 90, suffix: "%", label: "Client Retention Rate" },
 ];
 
-// const logoIconsList = [
 //   {
 //     imgPath: "/images/logos/company-logo-1.png",
 //   },
@@ -99,39 +98,33 @@ const techStackImgs = [
     name: "Interactive Developer",
     imgPath: "/images/logos/three.png",
   },
-  // {
-  //   name: "Project Manager",
-  //   imgPath: "/images/logos/git.svg",
-  // },
+  {
+    name: "Project Manager",
+    imgPath: "/images/logos/git.svg", // might remove it later , just want to check something.
+  },
 ];
 
 const techStackIcons = [
   {
-    name: "React Developer",
+    name: "Frontend Developer (React.js)",
     modelPath: "/models/react_logo-transformed.glb",
     scale: 1,
     rotation: [0, 0, 0],
   },
   {
-    name: "Python Developer",
-    modelPath: "/models/python-transformed.glb",
-    scale: 0.8,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "Backend Developer",
+    name: "Backend Developer (Node.js & Express)",
     modelPath: "/models/node-transformed.glb",
     scale: 5,
     rotation: [0, -Math.PI / 2, 0],
   },
   {
-    name: "Interactive Developer",
+    name: "3D & Interactive Web (Three.js)",
     modelPath: "/models/three.js-transformed.glb",
     scale: 0.05,
     rotation: [0, 0, 0],
   },
   {
-    name: "Project Manager",
+    name: "Collaboration & Version Control (Git)",
     modelPath: "/models/git-svg-transformed.glb",
     scale: 0.05,
     rotation: [0, -Math.PI / 4, 0],
@@ -140,8 +133,7 @@ const techStackIcons = [
 
 const about = [
   {
-    title: "About Bright",
-    desc: `Hi, I’m Benjamin Destiny, a passionate Web Developer and Tech Enthusiast. I love turning ideas into interactive digital experiences that solve real problems and inspire people. With skills in JavaScript, React, Node.js, MongoDB, and modern web tools, I create projects that combine functionality with creativity.
+    desc: `Hi, I’m Benjamin Destiny Bright, a passionate full stack Developer and Tech Enthusiast. I love turning ideas into interactive digital experiences that solve real problems and inspire people. With skills in JavaScript, React, Node.js, MongoDB, and modern web tools, I create projects that combine functionality with creativity.
     Beyond coding, I’m driven by curiosity — always learning, exploring new technologies, and finding ways to innovate. My goal is to build solutions that not only work but also make an impact in the tech space globally.
     When I’m not coding, you’ll find me improving my design skills, reading about emerging technologies, or creating content to inspire others in tech.
     
@@ -164,69 +156,39 @@ const expLogos = [
   },
 ];
 
-const testimonials = [
+// constants/index.js
+export const projects = [
   {
-    name: "Esther Howard",
-    mentions: "@estherhoward",
-    review:
-      "I can’t say enough good things about Adrian. He was able to take our complex project requirements and turn them into a seamless, functional website. His problem-solving abilities are outstanding.",
-    imgPath: "/images/client1.png",
+    title: "Amazon Clone",
+    desc: "Built with HTML, CSS & JavaScript. A user-friendly ecommerce experience.",
+    img: "/images/Screenshot (133).png",
+    live: "https://your-amazon-demo.netlify.app", // replace if deployed (not deployed yet)
+    github: "https://github.com/benjamindestiny/amazon-clone",
   },
   {
-    name: "Wade Warren",
-    mentions: "@wadewarren",
-    review:
-      "Working with Adrian was a fantastic experience. He transformed our outdated website into a modern, user-friendly platform. His attention to detail and commitment to quality are unmatched. Highly recommend him for any web dev projects.",
-    imgPath: "/images/client3.png",
+    title: "Weather Application", 
+    desc: ".",
+    img: "/images/Screenshot (121).png",
+    live: "https://your-todo-demo.netlify.app",
+    github: "https://github.com/benjamindestiny/weather", // i will import the real url.
   },
   {
-    name: "Guy Hawkins",
-    mentions: "@guyhawkins",
-    review:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    imgPath: "/images/client2.png",
+    title: "Quotes Generator",
+    desc: "Generates random quotes with clean UI & motivational design.",
+    img: "/images/Screenshot (134).png",
+    live: "https://your-quotes-demo.netlify.app",
+    github: "https://github.com/benjamindestiny/quotes-generator",
   },
   {
-    name: "Marvin McKinney",
-    mentions: "@marvinmckinney",
-    review:
-      "Adrian was a pleasure to work with. He turned our outdated website into a fresh, intuitive platform that’s both modern and easy to navigate. Fantastic work overall.",
-    imgPath: "/images/client5.png",
-  },
-  {
-    name: "Floyd Miles",
-    mentions: "@floydmiles",
-    review:
-      "Adrian’s expertise in web development is truly impressive. He delivered a robust and scalable solution for our e-commerce site, and our online sales have significantly increased since the launch. He’s a true professional!",
-    imgPath: "/images/client4.png",
-  },
-  {
-    name: "Albert Flores",
-    mentions: "@albertflores",
-    review:
-      "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.",
-    imgPath: "/images/client6.png",
+    title: "Tic-Tac-Toe",
+    desc: "A fun 2-player game built with vanilla JavaScript.",
+    img: "/images/Screenshot (135).png",
+    live: "https://your-tictactoe-demo.netlify.app",
+    github: "https://github.com/benjamindestiny/tic-tac-toe",
   },
 ];
 
-const socialImgs = [
-  {
-    name: "insta",
-    imgPath: "/images/insta.png",
-  },
-  {
-    name: "fb",
-    imgPath: "/images/fb.png",
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-  },
-  {
-    name: "linkedin",
-    imgPath: "/images/linkedin.png",
-  },
-];
+
 
 export {
   words,
@@ -234,7 +196,6 @@ export {
   counterItems,
   about,
   expLogos,
-  socialImgs,
   techStackIcons,
   techStackImgs,
   navLinks,

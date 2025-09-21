@@ -1,42 +1,35 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { projects } from "../constants"; // ✅ import from constants
 
 gsap.registerPlugin(ScrollTrigger);
 
 const AppShowcase = () => {
   const sectionRef = useRef(null);
-  const rydeRef = useRef(null);
-  const libraryRef = useRef(null);
-  const ycDirectoryRef = useRef(null);
+  const cardsRef = useRef([]);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useGSAP(() => {
-    // Animation for the main section
     gsap.fromTo(
       sectionRef.current,
-      { opacity: 0 },
-      { opacity: 1, duration: 1.5 }
+      { opacity: 0, y: 50 },
+      { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }
     );
 
-    // Animations for each app showcase
-    const cards = [rydeRef.current, libraryRef.current, ycDirectoryRef.current];
-
-    cards.forEach((card, index) => {
+    cardsRef.current.forEach((card, index) => {
       gsap.fromTo(
         card,
-        {
-          y: 50,
-          opacity: 0,
-        },
+        { y: 50, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 1,
-          delay: 0.3 * (index + 1),
+          delay: index * 0.2,
           scrollTrigger: {
             trigger: card,
-            start: "top bottom-=100",
+            start: "top 90%",
           },
         }
       );
@@ -44,46 +37,93 @@ const AppShowcase = () => {
   }, []);
 
   return (
-    <div id="portfolio" ref={sectionRef} className="app-showcase">
-      <div className="w-full">
-        <div className="showcaselayout">
-          <div ref={rydeRef} className="first-project-wrapper">
-            <div className="image-wrapper">
-              <img src="/images/Screenshot (133).png" alt="amazon" />
+    <section
+      id="portfolio"
+      ref={sectionRef}
+      className="w-full py-12 px-5 md:px-20 bg-[#0f0f0f] mt-30"
+    >
+      <h2 className="text-3xl md:text-5xl font-bold text-center text-white mb-14">
+        🚀 My Projects
+      </h2>
+
+      {/* Grid */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-10">
+        {projects.map((project, index) => (
+          <div
+            key={index}
+            ref={(el) => (cardsRef.current[index] = el)}
+            onClick={() => setSelectedProject(project)}
+            className="cursor-pointer bg-[#1a1a1a] rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition-transform duration-300"
+          >
+            <div className="h-52 bg-black flex items-center justify-center">
+              <img
+                src={project.img}
+                alt={project.title}
+                className="h-full object-cover w-full"
+              />
             </div>
-            <div className="text-content">
-              <h2>AMAZON</h2>
-              <p className="text-white-50 md:text-xl">
-                A web app built with HTML5 , CSS and JAVASCRIPT.
-                <br /> A user-friendly experience.
-              </p>
+            <div className="p-5">
+              <h3 className="text-xl font-semibold text-white">
+                {project.title}
+              </h3>
+              <p className="text-gray-400 text-sm mt-2">{project.desc}</p>
             </div>
           </div>
+        ))}
+      </div>
 
-          <div className="project-list-wrapper overflow-hidden">
-            <div className="project" ref={libraryRef}>
-              <div className="image-wrapper bg-[#FFEFDB]">
-                <img
-                  src="/images/Screenshot (121).png"
-                  alt="Library Management Platform"
-                />
-              </div>
-              <h2>TO-DO List Application</h2>
+      {/* Modal */}
+      {selectedProject && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-[#1a1a1a] rounded-2xl shadow-xl p-8 w-[90%] md:w-[600px] relative">
+            {/* Close button */}
+            <button
+              onClick={() => setSelectedProject(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+            >
+              ✕
+            </button>
+
+            {/* Image */}
+            <div className="h-60 rounded-lg overflow-hidden mb-6">
+              <img
+                src={selectedProject.img}
+                alt={selectedProject.title}
+                className="h-full w-full object-cover"
+              />
             </div>
 
-            <div className="project" ref={ycDirectoryRef}>
-              <div className="image-wrapper w-100 h-70 object-contain bg-[#FFE7EB]">
-                <img
-                  src="/images/Screenshot (120).png"
-                  alt="YC Directory App"
-                />
-              </div>
-              <h2>Calculator</h2>
+            {/* Content */}
+            <h3 className="text-2xl font-bold text-white">
+              {selectedProject.title}
+            </h3>
+            <p className="text-gray-400 mt-3">{selectedProject.desc}</p>
+
+            {/* Links */}
+            <div className="flex gap-4 mt-6">
+              {selectedProject.live && (
+                <a
+                  href={selectedProject.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition"
+                >
+                  🔗 Live Demo
+                </a>
+              )}
+              <a
+                href={selectedProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-700 hover:bg-gray-800 text-white px-5 py-2 rounded-lg transition"
+              >
+                💻 Source Code
+              </a>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </section>
   );
 };
 
