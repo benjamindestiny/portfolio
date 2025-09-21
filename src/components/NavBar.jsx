@@ -2,44 +2,37 @@ import { useState, useEffect } from "react";
 import { navLinks } from "../constants";
 
 const NavBar = () => {
+  // track if the user has scrolled down the page
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    // create an event listener for when the user scrolls
     const handleScroll = () => {
+      // check if the user has scrolled down at least 10px
+      // if so, set the state to true
       const isScrolled = window.scrollY > 10;
       setScrolled(isScrolled);
     };
 
+    // add the event listener to the window
     window.addEventListener("scroll", handleScroll);
+
+    // cleanup the event listener when the component is unmounted
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header
-      className={`navbar ${
-        scrolled ? "scrolled" : "not-scrolled"
-      } mb-6 fixed top-0 left-0 w-full z-50`}
-    >
-      <div className="inner flex justify-between items-center px-5 md:px-10 py-3">
-        {/* Logo */}
-        <a href="#hero" className="logo flex-shrink-0">
-          <img
-            src="/images/mine2.png"
-            alt="logo"
-            className="w-28 h-auto md:w-40" // ✅ smaller on mobile
-          />
+    <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"} mb-8`}>
+      <div className="inner">
+        <a href="#hero" className="logo">
+          <img src="/images/mine2.png" alt="logo" className="w-40 h-15" />
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex">
-          <ul className="flex gap-6">
+        <nav className="desktop">
+          <ul>
             {navLinks.map(({ link, name }) => (
               <li key={name} className="group">
-                <a
-                  href={link}
-                  className="text-white hover:text-gray-300 transition"
-                >
+                <a href={link}>
                   <span>{name}</span>
                   <span className="underline" />
                 </a>
@@ -48,64 +41,12 @@ const NavBar = () => {
           </ul>
         </nav>
 
-        {/* Contact Button (desktop only) */}
-        <a
-          href="#contact"
-          className="hidden md:flex contact-btn group ml-6 px-4 py-2 rounded-lg bg-[#cd7c2e] text-white hover:bg-[#b56a25] transition"
-        >
-          <span>Contact me</span>
+        <a href="#contact" className="contact-btn group">
+          <div className="inner">
+            <span>Contact me</span>
+          </div>
         </a>
-
-        {/* Mobile Hamburger */}
-        <button
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span
-            className={`h-1 w-6 bg-white mb-1 rounded transition ${
-              menuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`h-1 w-6 bg-white mb-1 rounded transition ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`h-1 w-6 bg-white rounded transition ${
-              menuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
-        </button>
       </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-[#1a1a1a] p-5">
-          <ul className="flex flex-col gap-4">
-            {navLinks.map(({ link, name }) => (
-              <li key={name}>
-                <a
-                  href={link}
-                  className="text-white block hover:text-[#cd7c2e] transition"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {name}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href="#contact"
-                className="block w-full text-center bg-[#cd7c2e] text-white px-4 py-2 rounded-lg hover:bg-[#b56a25] transition"
-                onClick={() => setMenuOpen(false)}
-              >
-                Contact me
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
     </header>
   );
 };
